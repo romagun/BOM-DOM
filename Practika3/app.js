@@ -3,7 +3,7 @@
 // 1. Состояние страницы
 let state = {
     query: "",
-    genre: "",
+    gemrt: "",
     sortKey: null,
     sortDir: 1
 };
@@ -127,10 +127,12 @@ function renderMyBooks() {
         }
     });
 }
+t
+
 
 // 3.5. Пока нет входа, ставим первого пользователя
 library.currentUser = users[0];
-// Обновляем текст авторизации на странице (чтобы было видно, кто вошел)
+
 document.querySelector('#auth').textContent = "Здравствуйте, " + library.currentUser.name + "!";
 
 // Запускаем при загрузке

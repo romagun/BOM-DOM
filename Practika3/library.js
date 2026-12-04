@@ -40,6 +40,8 @@ class Library {
         return result;
     }
 
+
+
     // 3.5. Взять книгу
     takeBook(bookId) {
         if (!this.currentUser) {
@@ -54,7 +56,7 @@ class Library {
             throw new Error("Книга уже выдана");
         }
 
-        // Создание новый выдачи
+        // Создаем новую выдачу
         let maxId = 0;
         if (this.loans.length > 0) {
             maxId = Math.max(...this.loans.map(l => l.id));
@@ -72,7 +74,6 @@ class Library {
         };
         this.loans.push(newLoan);
         
-        // Делаем книгу недоступной
         book.available = false;
     }
 
@@ -82,5 +83,5 @@ class Library {
     }
 }
 
-// Создаем экземпляр
+// Создаем экземпляр (предполагается, что data.js подключен и там есть books, users, loans)
 const library = new Library({ books, users, loans });
