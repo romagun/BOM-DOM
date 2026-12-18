@@ -90,20 +90,6 @@ while (cur) {
     cur = cur.nextElementSibling;
 }
 
-// Уровень B
-let minYear = Infinity;
-let minRow = null;
-for (let i = 0; i < tbodyRows.length; i++) {
-    let y = parseInt(tbodyRows[i].querySelector('.year').textContent);
-    if (y < minYear) {
-        minYear = y;
-        minRow = tbodyRows[i];
-    }
-}
-if (minRow) {
-    console.log("1.3.B:", minRow.querySelector('.title').textContent + " (" + minRow.querySelector('.year').textContent + ")");
-}
-
 
 // 1.4. Поиск селекторами: десять запросов
 
@@ -159,18 +145,6 @@ console.log("1.4.A.9:", document.querySelectorAll('a[href^="#"]'));
 // 10. Обязательные поля формы
 console.log("1.4.A.10:", document.querySelectorAll('[required]'));
 
-// Уровень B
-function titlesByGenre(genre) {
-    let rows = table.querySelectorAll('tr.book[data-genre="' + genre + '"]');
-    let res = [];
-    for (let i = 0; i < rows.length; i++) {
-        res.push(rows[i].querySelector('.title').textContent);
-    }
-    return res;
-}
-console.log("1.4.B Роман:", titlesByGenre("Роман"));
-console.log("1.4.B Фантастика:", titlesByGenre("Фантастика"));
-console.log("1.4.B Повесть:", titlesByGenre("Повесть"));
 
 
 // 1.5. Очистка таблицы
