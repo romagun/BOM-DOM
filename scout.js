@@ -64,13 +64,3 @@ function readBooks() {
     }
     return result;
 }
-
-// Уровень B: массив id из #my-list
-function getMyBookIds() {
-    let items = document.querySelector('#my-list').children;
-    let ids = [];
-    for (let i = 0; i < items.length; i++) {
-        ids.push(Number(items[i].dataset.bookId));
-    }
-    return ids;
-}
