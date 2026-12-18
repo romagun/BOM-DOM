@@ -34,22 +34,6 @@ let last = myList.lastElementChild;
 if (first) console.log("1.2.A.3: первый потомок nodeType =", first.nodeType);
 if (last) console.log("1.2.A.3: последний потомок nodeType =", last.nodeType);
 
-// Уровень B
-function countNodes(node) {
-    let res = { 1: 0, 2: 0, 3: 0 };
-    if (res[node.nodeType] !== undefined) {
-        res[node.nodeType]++;
-    }
-    for (let i = 0; i < node.childNodes.length; i++) {
-        let childRes = countNodes(node.childNodes[i]);
-        res[1] += childRes[1];
-        res[2] += childRes[2];
-        res[3] += childRes[3];
-    }
-    return res;
-}
-console.log("1.2.B:", countNodes(document.querySelector('nav')));
-
 
 // 1.3. Навигация по таблице
 
@@ -89,21 +73,6 @@ while (cur) {
     console.log(cur.dataset.id);
     cur = cur.nextElementSibling;
 }
-
-// Уровень B
-let minYear = Infinity;
-let minRow = null;
-for (let i = 0; i < tbodyRows.length; i++) {
-    let y = parseInt(tbodyRows[i].querySelector('.year').textContent);
-    if (y < minYear) {
-        minYear = y;
-        minRow = tbodyRows[i];
-    }
-}
-if (minRow) {
-    console.log("1.3.B:", minRow.querySelector('.title').textContent + " (" + minRow.querySelector('.year').textContent + ")");
-}
-
 
 // 1.4. Поиск селекторами: десять запросов
 
@@ -158,19 +127,6 @@ console.log("1.4.A.9:", document.querySelectorAll('a[href^="#"]'));
 
 // 10. Обязательные поля формы
 console.log("1.4.A.10:", document.querySelectorAll('[required]'));
-
-// Уровень B
-function titlesByGenre(genre) {
-    let rows = table.querySelectorAll('tr.book[data-genre="' + genre + '"]');
-    let res = [];
-    for (let i = 0; i < rows.length; i++) {
-        res.push(rows[i].querySelector('.title').textContent);
-    }
-    return res;
-}
-console.log("1.4.B Роман:", titlesByGenre("Роман"));
-console.log("1.4.B Фантастика:", titlesByGenre("Фантастика"));
-console.log("1.4.B Повесть:", titlesByGenre("Повесть"));
 
 
 // 1.5. Очистка таблицы
